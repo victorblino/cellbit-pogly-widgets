@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; overflow: hidden; }
+body { font-size: calc(100vw / 24); font-family: "GTA Art Deco", sans-serif; }
+#card {
+  --accentColor: {accentColor};
+  --bgColor: {bgColor};
+  --bgOpacity: {bgOpacity};
+  --textColor: {textColor};
+  padding: .7em .85em .8em;
+  color: var(--textColor);
+  background: color-mix(in srgb, var(--bgColor) calc(var(--bgOpacity) * 1%), transparent);
+  border-top: .16em solid var(--accentColor);
+  line-height: 1.35;
+}
+#head { display: flex; align-items: center; gap: .6em; margin-bottom: .45em; }
+#avatar { width: 2.1em; height: 2.1em; object-fit: cover; border: .1em solid var(--accentColor); }
+#avatar[src=""] { display: none; }
+#title { font-weight: 500; font-size: 1.35em; text-transform: uppercase; line-height: 1.1; }
+#bonus { display: flex; align-items: center; gap: .45em; margin-bottom: .1em; }
+#bonus:has(#appreciate:empty) { display: none; }
+#icon { height: 1.8em; margin: -.35em -.1em; }
