@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "validate": "node build.mjs && node validate.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

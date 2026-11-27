@@ -337,4 +337,15 @@ A more advanced widget that reads Twitch chat and increments counters when viewe
 
 Cada widget fica em sua própria pasta: `header.html`, `body.html`, `style.css`, `script.js` e `widget.json` (nome, tamanho e variáveis). `node build.mjs [pasta]` gera o `import.json` (o código para importar no Pogly) e um `preview.html` local (ignorado pelo git) com os valores padrão substituídos.
 
+### Validação
+
+Sempre rode `npm run validate` (ou `node build.mjs && node validate.mjs [pasta]`) antes de entregar um `import.json`. Na primeira vez, `npm install`. O script sai com código 1 e lista os erros se algo falhar. Ele checa:
+
+- As regras do import do cloud.pogly.gg: o texto colado passa por `unescape()` antes do `JSON.parse`, então nenhuma sequência `%XX` ou `%uXXXX` pode aparecer no código. Os campos de texto têm que ser strings e `widgetWidth`/`widgetHeight` números positivos.
+- Variáveis: nome válido e sem duplicata, tipo 1 a 12, `variableValue` no formato do tipo, live só nos tipos permitidos (botão sempre live), dropdown e multiselect com `variableOptions` e default dentro delas, lista e multiselect como string de array JSON, slider dentro do min/max, cor em hex. Toda variável declarada tem que ser usada como `{nome}` e toda `{nome}` usada tem que ser declarada.
+- Nomes reservados: além de `is_overlay`, `widget_width` e `widget_height`, o cloud também reserva `channel_name` e `platform`.
+- Se há variável live, o script precisa definir `onLiveVariableUpdate`.
+- APIs proibidas: `eval`, `new Function`, `alert`/`confirm`/`prompt`, `window.parent`/`top`/`opener`, `document.domain`, `localStorage`/`sessionStorage`, `Math.random`, atribuição a `innerHTML`, `window.open`.
+- Teste no Chrome (via Playwright, usa o Chrome instalado; troque com `PW_CHANNEL`): carrega o widget compilado, falha em qualquer erro de runtime ou de console e chama `onLiveVariableUpdate` para cada variável live com um valor de teste.
+
 Fontes customizadas ficam no CDN `https://cdn.vicli.dev/fonts/` e são carregadas via `@font-face` no header.
